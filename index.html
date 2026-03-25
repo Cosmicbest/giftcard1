@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Gift for Kulsum</title>
+
+<style>
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(45deg,#ff6a88,#ff99ac);
+font-family:Arial;
+text-align:center;
+overflow:hidden;
+}
+
+.card{
+background:white;
+padding:40px;
+border-radius:20px;
+box-shadow:0 10px 30px rgba(0,0,0,0.3);
+}
+
+button{
+padding:12px 25px;
+font-size:18px;
+border:none;
+background:#ff4d6d;
+color:white;
+border-radius:10px;
+cursor:pointer;
+}
+
+h1{
+color:#ff4d6d;
+}
+
+.heart{
+position:absolute;
+color:red;
+font-size:20px;
+animation:float 5s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(0);}
+100%{transform:translateY(-100vh);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>🎁 Special Gift 🎁</h1>
+
+<h2>For Kulsum ❤️</h2>
+
+<p>This surprise gift is specially made for you.</p>
+
+<button onclick="show()">Open Your Gift</button>
+
+<p id="msg"></p>
+
+</div>
+
+<script>
+
+function show(){
+document.getElementById("msg").innerHTML =
+"💖 Dear Kulsum, you are very special. This website gift is made only for you!";
+}
+
+function hearts(){
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="❤️";
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(Math.random()*20+10)+"px";
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},5000);
+}
+
+setInterval(hearts,300);
+
+</script>
+
+</body>
+</html>
